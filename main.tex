@@ -1,0 +1,228 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.15cm,right=2.15cm,headheight=14pt]{geometry}
+\usepackage{amsmath,graphicx,float,booktabs,tabularx,array,caption,fancyhdr,titlesec,enumitem,microtype,hyperref,xcolor,siunitx}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={Laporan Teknis Final B3 - Simulasi Pelepasan Obat dari Matriks},pdfauthor={Putri Balqish Prita Aulia}}
+\sisetup{output-decimal-marker={,},group-separator={.},per-mode=symbol}
+\setlength{\parindent}{1.0cm}\setlength{\parskip}{3pt}\linespread{1.04}\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\titleformat{\section}{\bfseries\normalsize}{\thesection.}{0.45em}{}
+\titleformat{\subsection}{\bfseries\small}{\thesubsection}{0.45em}{}
+\titlespacing*{\section}{0pt}{3pt}{3pt}\titlespacing*{\subsection}{0pt}{3pt}{2pt}
+\setlist{nosep,leftmargin=1.2cm}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Fisika Komputasi 2}\fancyhead[R]{\small Laporan Teknis Final B3 | Tema T2}\fancyfoot[C]{\small Putri Balqish Prita Aulia \quad | \quad \thepage}\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% COVER
+\begin{titlepage}\centering
+\vspace*{2.2cm}
+{\Large\bfseries LAPORAN TEKNIS FINAL\par}\vspace{0.35cm}
+{\large\bfseries PROYEK UJIAN AKHIR SEMESTER\par}\vspace{1.0cm}
+{\LARGE\bfseries SIMULASI PELEPASAN OBAT DARI MATRIKS\par}\vspace{0.35cm}
+{\large Tema T2: Persamaan Difusi Satu Dimensi pada Slab\par}\vspace{1.6cm}
+\begin{tabular}{>{\bfseries}p{4.2cm}p{7.5cm}}
+Nama & Putri Balqish Prita Aulia\\
+NIM & 182241051\\
+Mata Kuliah & Fisika Komputasi 2\\
+Metode & Beda hingga eksplisit (FTCS)\\
+Platform pengembangan & Python / Google Colab\\
+\end{tabular}
+\vfill
+\textbf{Pertanyaan penelitian}\par
+\begin{minipage}{0.84\textwidth}\centering
+Berapa ketebalan maksimum lapisan matriks obat agar fraksi pelepasan kumulatif tetap mencapai sekurang-kurangnya 60\% pada waktu pengamatan 3.600 sekon?
+\end{minipage}
+\vspace{1.1cm}
+\begin{flushleft}\small
+Tautan video demo: \url{https://youtu.be/83eaLxd0v_U}\\
+Tautan repositori: \textit{diisi setelah repositori final diverifikasi}
+\end{flushleft}
+\vspace{0.7cm}{\large 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}\setcounter{page}{1}
+
+% PAGE 1
+\section{Pertanyaan dan Jawaban Utama}
+Penelitian komputasi ini menjawab pertanyaan mengenai ketebalan lapisan matriks yang diperlukan agar pelepasan obat melalui difusi mencapai target kumulatif sekurang-kurangnya 60\% dalam waktu 3.600 sekon. Sistem dimodelkan sebagai slab satu dimensi dengan konsentrasi awal seragam dan konsentrasi nol pada kedua permukaan. Simulasi menggunakan metode beda hingga eksplisit, sedangkan ketebalan ambang dicari dengan metode bisection.
+\begin{center}\fbox{\begin{minipage}{0.91\textwidth}\centering
+\textbf{Jawaban utama}\par\vspace{3pt}
+Pada grid \(N_x=801\), ketebalan ambang yang teruji memenuhi target adalah \(L=0{,}275297241211\) cm. Fraksi pelepasan pada ketebalan tersebut sebesar \(0{,}6000004304\), atau \(60{,}000043\%\). Lebar interval akhir bisection sebesar \(6{,}1035\times10^{-7}\) cm. Perubahan ketebalan ambang antara grid \(N_x=401\) dan \(N_x=801\) sebesar \(2{,}3987\times10^{-4}\) cm.
+\end{minipage}}\end{center}
+Nilai tersebut merupakan hasil numerik pada resolusi grid yang diuji, bukan nilai eksak kontinu. Lebar interval bisection mengukur ketelitian pencarian ambang pada grid \(N_x=801\), sedangkan perubahan hasil antara \(N_x=401\) dan \(N_x=801\) menunjukkan sensitivitas terhadap penhalusan grid. Keduanya tidak mewakili ketidakpastian parameter fisika atau validasi terhadap data eksperimen.
+
+Pada ketebalan awal \(L=0{,}28\) cm dengan \(N_x=101\), simulasi menghasilkan pelepasan sebesar \(58{,}6911\%\), atau 1,3089 poin persentase di bawah target. Karena itu, ketebalan awal belum memenuhi target. Batas klaim penelitian ini adalah model difusi satu dimensi dengan koefisien difusi konstan dan kondisi batas konsentrasi nol; hasilnya belum dapat langsung dianggap sebagai prediksi pelepasan obat nyata tanpa validasi eksperimen.
+\begin{table}[H]\centering\small\caption{Ringkasan jawaban numerik utama}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r}\toprule
+Indikator & Hasil\\\midrule
+Ketebalan ambang, \(N_x=801\) & 0,275297241211 cm\\
+Fraksi pelepasan pada ambang & 60,000043\%\\
+Lebar interval bisection & \(6,1035\times10^{-7}\) cm\\
+Perubahan ambang \(N_x=401\) ke \(N_x=801\) & \(2,3987\times10^{-4}\) cm\\
+Waktu pengamatan & 3.600 s\\\bottomrule\end{tabularx}\end{table}
+
+\newpage
+% PAGE 2
+\section{Model Fisis}
+Pelepasan obat dimodelkan sebagai proses difusi satu dimensi pada slab dengan koordinat ruang \(0\leq x\leq L\). Konsentrasi zat di dalam matriks dinyatakan sebagai \(u(x,t)\), sedangkan \(D\) merupakan koefisien difusi. Persamaan pengaturnya adalah
+\begin{equation}\frac{\partial u}{\partial t}=D\frac{\partial^2u}{\partial x^2}.\label{eq:diffusion}\end{equation}
+Kondisi awal ditetapkan seragam pada titik-titik interior, yaitu \(u(x,0)=C_0\). Kedua permukaan slab menjadi batas pelepasan dengan kondisi \(u(0,t)=u(L,t)=0\). Kondisi batas ini merepresentasikan konsentrasi nol pada permukaan selama proses berlangsung. Model mengikuti spesifikasi tema T2 pada pedoman UAS dan pembahasan persamaan difusi pada bahan ajar (Soelistiono, 2026a; Soelistiono, 2026b).
+\subsection{Parameter berdasarkan NIM}
+Tiga digit terakhir NIM adalah \(abc=051\), sehingga \(a=0\), \(b=5\), \(c=1\), dan \(ab=51\). Parameter fisika dihitung menggunakan ketentuan tema T2 pada pedoman UAS:
+\begin{align}
+D &= 1{,}0\times10^{-6}(1+0{,}01ab)\;\text{cm}^2/\text{s},\\
+C_0 &= 100+c\;\text{mg}/\text{cm}^3,\\
+T_{\mathrm{obs}} &= 3600[1+0{,}05(a\bmod 9)]\;\text{s},\\
+F_{\mathrm{target}} &= 0{,}60+0{,}01(b\bmod 5).
+\end{align}
+\begin{table}[H]\centering\small\caption{Parameter model dan parameter numerik}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedleft\arraybackslash}p{3.5cm} X}\toprule
+Parameter & Nilai & Satuan/keterangan\\\midrule
+Koefisien difusi, \(D\) & \(1{,}51\times10^{-6}\) & cm\(^2\)/s\\
+Konsentrasi awal, \(C_0\) & 101 & mg/cm\(^3\)\\
+Waktu pengamatan, \(T_{\mathrm{obs}}\) & 3.600 & s\\
+Target pelepasan & 0,60 & fraksi (60\%)\\
+Ketebalan awal, \(L\) & 0,28 & cm\\
+Jumlah titik grid awal, \(N_x\) & 101 & termasuk dua titik batas\\
+Target parameter stabilitas & 0,45 & nilai awal \(\alpha\)\\
+Seed acak & Tidak digunakan & model deterministik\\\bottomrule\end{tabularx}\end{table}
+\subsection{Asumsi model}
+Model menggunakan lima asumsi: (1) perpindahan zat hanya berlangsung pada satu dimensi; (2) koefisien difusi konstan terhadap ruang dan waktu; (3) konsentrasi awal seragam pada bagian interior slab; (4) konsentrasi pada kedua permukaan selalu nol; dan (5) tidak terdapat reaksi kimia, sumber zat, pembengkakan matriks, atau degradasi polimer. Seed tidak digunakan karena tidak ada proses stokastik atau bilangan acak dalam penyelesaian persamaan ini.
+
+\newpage
+% PAGE 3
+\section{Metode Komputasi}
+Persamaan difusi diselesaikan dengan metode beda hingga eksplisit atau forward-time centered-space (FTCS). Domain ruang dibagi menjadi \(N_x\) titik dengan jarak antartitik \(\Delta x=L/(N_x-1)\). Waktu dibagi menjadi langkah \(\Delta t\). Aproksimasi turunan menghasilkan persamaan pembaruan
+\begin{equation}
+u_i^{n+1}=u_i^n+\alpha\left(u_{i+1}^n-2u_i^n+u_{i-1}^n\right),\qquad \alpha=\frac{D\Delta t}{(\Delta x)^2}.
+\label{eq:ftcs}\end{equation}
+Skema eksplisit dipilih karena bentuknya sederhana, mudah diterapkan, dan setiap langkah waktu dapat diperiksa. Konsekuensinya, ukuran langkah waktu harus memenuhi batas kestabilan \(\alpha\leq 1/2\) untuk persamaan difusi satu dimensi (Soelistiono, 2026a). Program menentukan langkah waktu nominal dari \(\alpha_{\mathrm{target}}=0{,}45\), kemudian menghitung jumlah langkah dengan pembulatan ke atas agar waktu akhir simulasi tepat 3.600 sekon. Nilai \(\Delta t\) aktual dihitung ulang dari jumlah langkah tersebut.
+\subsection{Perhitungan fraksi pelepasan}
+Massa awal diskrit dihitung menggunakan \(M_{0,d}=\Delta x\sum_i u_i^0\), dengan penjumlahan pada titik interior. Pada setiap langkah, massa yang keluar melalui kedua permukaan dihitung dari fluks diskrit
+\begin{equation}\Delta M_{\mathrm{keluar}}=\frac{D\Delta t}{\Delta x}(u_1+u_{N_x-2}).\end{equation}
+Fraksi pelepasan kumulatif merupakan perbandingan massa yang telah keluar terhadap massa awal diskrit. Massa tersisa dihitung dari \(M_{\mathrm{sisa}}=\Delta x\sum_i u_i\). Residu neraca massa diperiksa pada setiap langkah melalui selisih antara massa awal dan jumlah massa keluar serta massa tersisa.
+\subsection{Pencarian ketebalan ambang}
+Ketebalan dicari menggunakan metode bisection pada interval awal 0,24--0,28 cm. Batas bawah memenuhi target, sedangkan batas atas belum memenuhi target. Karena fraksi pelepasan menurun ketika ketebalan bertambah, titik tengah interval diuji berulang. Jika fraksi pelepasan titik tengah sekurang-kurangnya 60\%, batas bawah diperbarui; jika tidak, batas atas diperbarui. Pencarian dilakukan selama 12 iterasi pada \(N_x=101\), kemudian diulang selama 16 iterasi pada \(N_x=401\) dan \(N_x=801\).
+Beban satu simulasi meningkat seiring jumlah titik ruang dan langkah waktu. Karena \(\Delta t\) dipilih proporsional terhadap \((\Delta x)^2\), penhalusan grid memperbesar jumlah langkah waktu secara tajam. Oleh sebab itu, setiap pengujian grid disertai pencatatan jumlah langkah dan waktu eksekusi. Parameter fisika diletakkan pada satu bagian konfigurasi agar perubahan resolusi numerik tidak mengubah parameter NIM.
+
+\newpage
+% PAGE 4
+\section{Verifikasi dan Galat}
+Verifikasi dilakukan dengan tiga pemeriksaan utama: pembandingan jangkar pelepasan awal, konservasi massa diskrit, serta kestabilan skema. Ketiga pemeriksaan tersebut menguji aspek yang berbeda dan tidak saling menggantikan.
+\subsection{Jangkar pelepasan awal sebanding dengan \texorpdfstring{$\sqrt{t}$}{akar t}}
+Pada waktu awal, fraksi pelepasan per permukaan dibandingkan dengan pendekatan
+\begin{equation}\frac{M(t)}{M_\infty}=2\sqrt{\frac{Dt}{\pi L^2}}.\label{eq:anchor}\end{equation}
+Karena simulasi menghitung pelepasan total dari dua permukaan simetris, hasil numerik total dibagi dua sebelum dibandingkan dengan persamaan jangkar per permukaan. Pengujian memakai \(N_x=1601\) pada waktu 5, 10, dan 20 sekon.
+\begin{table}[H]\centering\scriptsize\caption{Perbandingan numerik dengan jangkar pelepasan awal}
+\begin{tabular}{r r r r r}\toprule
+Waktu (s) & Numerik & Acuan & Selisih absolut & Galat relatif (\%)\\\midrule
+5  & 0,01077270 & 0,01107313 & 0,00030043 & 2,7132\\
+10 & 0,01536065 & 0,01565977 & 0,00029913 & 1,9102\\
+20 & 0,02185009 & 0,02214627 & 0,00029618 & 1,3374\\\bottomrule\end{tabular}\end{table}
+Galat relatif terbesar sebesar 2,7132\% terjadi pada 5 sekon dan menurun menjadi 1,3374\% pada 20 sekon. Hasil ini menunjukkan kedekatan numerik terhadap pendekatan waktu awal pada rentang pengujian. Persamaan tersebut tidak digunakan sebagai pembanding untuk seluruh waktu 3.600 sekon karena merupakan pendekatan asimtotik waktu awal.
+\subsection{Konservasi massa}
+Neraca massa diskrit diperiksa menggunakan \(M_{\mathrm{keluar}}(t)+M_{\mathrm{sisa}}(t)=M_{0,d}\). Residu relatif maksimum pada simulasi utama sebesar \(1{,}395849\times10^{-15}\). Nilai yang sangat kecil tersebut menunjukkan bahwa implementasi pembukuan massa keluar dan massa tersisa konsisten secara numerik hingga presisi komputasi. Pemeriksaan ini merupakan verifikasi konservasi pada diskretisasi yang digunakan, bukan validasi terhadap eksperimen pelepasan obat. Berdasarkan massa awal diskrit 27,9972 mg/cm², massa yang keluar sebesar 16,4319 mg/cm² dan massa yang tersisa 11,5653 mg/cm². Jumlah keduanya kembali menjadi 27,9972 mg/cm².
+\begin{table}[H]\centering\small\caption{Neraca massa diskrit pada akhir simulasi utama}
+\begin{tabular}{l r}\toprule
+Besaran & Nilai (mg/cm$^2$)\\\midrule
+Massa awal diskrit & 27,9972\\
+Massa yang keluar & 16,4319\\
+Massa yang tersisa & 11,5653\\
+Massa keluar + massa tersisa & 27,9972\\\bottomrule\end{tabular}\end{table}
+\subsection{Kestabilan skema}
+Uji kestabilan membandingkan \(\alpha=0{,}45\) dan \(\alpha=0{,}60\) selama 100 langkah. Pada \(\alpha=0{,}45\), maksimum konsentrasi tetap sekitar 101 mg/cm\(^3\). Pada \(\alpha=0{,}60\), maksimum nilai absolut konsentrasi meningkat menjadi sekitar \(5{,}823384\times10^{13}\) mg/cm\(^3\). Perilaku ini menunjukkan ketidakstabilan ketika batas \(\alpha\leq0{,}5\) dilanggar.
+\begin{figure}[H]\centering
+\includegraphics[width=0.47\textwidth]{figures/03_jangkar_akar_waktu.png}\hfill
+\includegraphics[width=0.47\textwidth]{figures/06_uji_stabilitas.png}
+\caption{Verifikasi jangkar pelepasan awal (kiri) dan uji kestabilan skema eksplisit (kanan).}
+\end{figure}
+
+\newpage
+% PAGE 5
+\section{Hasil dan Pembahasan}
+\subsection{Profil konsentrasi pada tiga waktu}
+Gambar~\ref{fig:profile} memperlihatkan profil konsentrasi pada waktu aktual 600,3894; 1.798,8319; dan 3.600 sekon. Konsentrasi tertinggi berada di bagian tengah slab, kemudian menurun menuju kedua permukaan. Bentuk profil tetap simetris karena kondisi awal dan kondisi batas pada kedua sisi sama. Konsentrasi maksimum berkurang dari 100,800893 menjadi 89,381154 dan 64,766874 mg/cm\(^3\). Penurunan tersebut konsisten dengan perpindahan zat dari bagian dalam matriks menuju kedua permukaan.
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{figures/01_profil_konsentrasi.png}
+\caption{Profil konsentrasi pada tiga waktu aktual simulasi.}\label{fig:profile}
+\end{figure}
+\subsection{Pelepasan kumulatif terhadap waktu}
+Pada \(L=0{,}28\) cm dan \(N_x=101\), fraksi pelepasan meningkat secara monoton hingga 0,58691121 atau 58,6911\% pada 3.600 sekon. Kurva belum mencapai garis target 60\%. Hasil ini menunjukkan bahwa ketebalan awal 0,28 cm terlalu besar untuk mencapai target pada waktu pengamatan yang ditetapkan. Garis target pada Gambar~\ref{fig:release} digunakan sebagai batas keputusan, sedangkan jangkar \(\sqrt{t}\) dibatasi pada waktu awal dan ditampilkan terpisah pada Bagian 4.
+\begin{figure}[H]\centering
+\includegraphics[width=0.78\textwidth]{figures/02_pelepasan_kumulatif.png}
+\caption{Fraksi pelepasan kumulatif terhadap waktu pada ketebalan awal 0,28 cm.}\label{fig:release}
+\end{figure}
+
+\newpage
+% PAGE 6
+\subsection{Pengaruh ketebalan matriks}
+Tabel~\ref{tab:thickness} dan Gambar~\ref{fig:thickness} menunjukkan bahwa fraksi pelepasan menurun ketika ketebalan matriks meningkat. Pada ketebalan 0,24 cm, pelepasan mencapai 67,7497\% sehingga memenuhi target. Pada 0,28 cm dan 0,32 cm, pelepasan masing-masing sebesar 58,6911\% dan 51,4451\%, sehingga tidak memenuhi target. Pola tersebut sesuai dengan interpretasi bahwa lapisan yang lebih tebal memperpanjang lintasan difusi.
+\begin{table}[H]\centering\small\caption{Studi pengaruh ketebalan pada \(N_x=101\)}\label{tab:thickness}
+\begin{tabular}{r r r c}\toprule
+Ketebalan (cm) & Fraksi & Pelepasan (\%) & Target\\\midrule
+0,24 & 0,677497 & 67,7497 & Memenuhi\\
+0,28 & 0,586911 & 58,6911 & Tidak\\
+0,32 & 0,514451 & 51,4451 & Tidak\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=0.47\textwidth]{figures/04_studi_ketebalan.png}\hfill
+\includegraphics[width=0.47\textwidth]{figures/05_konvergensi_grid.png}
+\caption{Pengaruh ketebalan matriks (kiri) dan konvergensi grid (kanan).}\label{fig:thickness}
+\end{figure}
+\subsection{Konvergensi grid dan perubahan ambang}
+Uji konvergensi dilakukan pada ketebalan tetap 0,28 cm dengan \(N_x=51,101,201,401,801\). Grid \(N_x=801\) dipakai sebagai acuan numerik terhalus yang diuji, bukan sebagai solusi eksak. Fraksi pelepasan meningkat dari 0,583026 pada \(N_x=51\) menjadi 0,590424 pada \(N_x=801\). Galat absolut terhadap acuan tersebut menurun dari 0,007397 menjadi nol. Regresi log--log terhadap empat grid selain acuan menghasilkan kemiringan empiris 1,280098. Nilai ini menggambarkan tren galat pada rentang grid yang diuji dan tidak ditafsirkan sebagai orde konvergensi eksak.
+\begin{table}[H]\centering\scriptsize\caption{Galat pelepasan terhadap grid acuan \(N_x=801\)}
+\begin{tabular}{r r r r}\toprule
+\(N_x\) & \(\Delta x\) (cm) & Fraksi pelepasan & Galat absolut\\\midrule
+51  & 0,00560 & 0,583026 & 0,007397\\
+101 & 0,00280 & 0,586911 & 0,003512\\
+201 & 0,00140 & 0,588906 & 0,001518\\
+401 & 0,00070 & 0,589916 & 0,000508\\
+801 & 0,00035 & 0,590424 & 0,000000\\\bottomrule\end{tabular}\end{table}
+Pencarian bisection menghasilkan ketebalan ambang 0,27365234375 cm pada \(N_x=101\), 0,275057373047 cm pada \(N_x=401\), dan 0,275297241211 cm pada \(N_x=801\). Perubahan antara dua grid terhalus adalah \(2,3987\times10^{-4}\) cm. Pada ketebalan ambang \(N_x=801\), fraksi pelepasan sebesar 60,000043\% dan lebar interval akhir bisection sebesar \(6,1035\times10^{-7}\) cm. Dengan demikian, ketelitian pencarian bisection lebih kecil daripada perubahan ambang akibat penhalusan grid.
+
+\newpage
+% PAGE 7
+\section{Pengalaman Komputasi E1--E4}
+\subsection{E1: eksekusi berbeban besar}
+Pengujian historis menggunakan \(N_x=12001\) dan 22.187.756 langkah waktu. Estimasi awal sebesar 23,63 menit, sedangkan waktu terukur 20,57 menit. Selisihnya \(-3,06\) menit atau \(-12,95\%\) dari estimasi. Beban tersebut setara dengan sekitar 266.230.884.244 pembaruan titik interior berdasarkan perkalian \((N_x-2)N_t\).
+\begin{table}[H]\centering\small\caption{Catatan pengalaman komputasi E1}
+\begin{tabular}{l r}\toprule
+Besaran & Hasil\\\midrule
+Estimasi sebelum eksekusi & 23,63 menit\\
+Waktu terukur & 20,57 menit\\
+Selisih waktu & $-3,06$ menit\\
+Selisih relatif & $-12,95\%$\\
+Platform pengukuran & Google Colab\\\bottomrule\end{tabular}\end{table}
+Pengukuran tersebut berasal dari Google Colab, bukan laptop biasa sebagaimana diminta pedoman. Oleh karena itu, hasil ini dilaporkan secara transparan sebagai bukti pengujian berbeban besar, tetapi belum dinyatakan memenuhi seluruh persyaratan E1. Pengukuran ulang pada laptop pribadi masih diperlukan apabila pengampu menerapkan ketentuan perangkat secara ketat.
+\subsection{E2: optimasi kode}
+Optimasi dilakukan dengan mengganti loop Python eksplisit pada pembaruan titik interior menjadi operasi vektor NumPy. Kedua implementasi menggunakan 1.000 langkah dan 199.000 pembaruan titik interior. Pada pengukuran ulang tiga kali, median waktu loop Python adalah 0,080681 sekon, sedangkan NumPy adalah 0,004388 sekon. Percepatan yang diperoleh sebesar 18,388 kali. Selisih maksimum keluaran kedua metode adalah 0,000, sehingga optimasi mengurangi waktu tanpa mengubah hasil pada pengujian tersebut.
+\begin{table}[H]\centering\small\caption{Hasil pengukuran ulang optimasi E2}
+\begin{tabular}{l r r}\toprule
+Metode & Waktu median (s) & Pembaruan titik\\\midrule
+Loop Python & 0,080681 & 199.000\\
+Vektor NumPy & 0,004388 & 199.000\\\bottomrule\end{tabular}\end{table}
+\subsection{E3: pemeriksaan ulang hasil awal}
+Hasil bisection pada \(N_x=101\) semula menunjukkan ketebalan 0,27365234375 cm dengan pelepasan 60,001066\%. Ketika ketebalan yang sama diuji pada \(N_x=801\), pelepasannya menjadi 60,341035\%. Hasil lama tetap melewati target, tetapi tidak lagi merepresentasikan ketebalan ambang maksimum pada grid yang lebih halus. Pencarian ulang pada \(N_x=801\) menghasilkan ambang 0,275297241211 cm. Pemeriksaan ini mengubah kesimpulan dari satu angka ambang berbasis grid kasar menjadi angka yang selalu disertai resolusi grid.
+\subsection{E4: rekonstruksi gambar dari berkas data}
+Data numerik utama disimpan dalam arsip NPZ dan tabel-tabel pendukung disimpan dalam CSV. Variabel hasil simulasi dihapus dari memori, kemudian arsip NPZ dimuat kembali untuk merekonstruksi enam gambar utama: profil konsentrasi, pelepasan kumulatif, jangkar akar waktu, studi ketebalan, konvergensi grid, dan uji stabilitas. Langkah ini menunjukkan bahwa gambar tidak hanya bergantung pada variabel yang tertinggal di sesi interaktif.
+
+\newpage
+% PAGE 8
+\section{Keterbatasan dan Hal yang Ditinggalkan}
+Hasil penelitian dibatasi oleh asumsi difusi satu dimensi, koefisien difusi konstan, konsentrasi awal seragam, dan kondisi batas konsentrasi nol pada kedua permukaan. Model belum memasukkan pembengkakan matriks, degradasi polimer, perubahan koefisien difusi, maupun interaksi kimia antara obat dan bahan matriks. Data eksperimen tidak tersedia dalam pekerjaan ini, sehingga validasi terhadap sistem pelepasan obat nyata belum dapat dilakukan. Selain itu, nilai ambang ketebalan masih dipengaruhi resolusi grid; grid \(N_x=801\) hanya menjadi acuan numerik terhalus yang diuji, bukan solusi eksak.
+Satu pendekatan yang sengaja tidak digunakan adalah memperluas persamaan jangkar \(\sqrt{t}\) ke seluruh rentang 3.600 sekon. Persamaan tersebut merupakan pendekatan waktu awal, sehingga penggunaannya untuk menggambarkan seluruh proses dapat menghasilkan pembandingan yang tidak sah. Oleh sebab itu, jangkar hanya digunakan pada 5, 10, dan 20 sekon. Pengukuran E1 juga masih memiliki keterbatasan karena dilakukan di Google Colab, bukan laptop biasa.
+\section{Pernyataan Reprodusibilitas dan Penggunaan AI}
+Notebook bersifat deterministik dan tidak menggunakan seed acak. Parameter fisika yang berasal dari NIM diletakkan pada bagian konfigurasi utama. Data hasil simulasi disimpan dalam format NPZ dan CSV. Enam grafik utama direkonstruksi dari arsip NPZ setelah variabel hasil dihapus dari memori. Dengan demikian, tahapan penyimpanan dan rekonstruksi E4 telah diuji di dalam notebook.
+Uji reprodusibilitas oleh mahasiswa lain telah dilakukan oleh Eva (NIM 182241055, kelas B22) pada 8 Desember 2026 pukul 21:55 di komputer miliknya dengan Windows 11, Python 3.14.3, NumPy 2.4.4, pandas 3.0.2, dan Matplotlib 3.10.8. Skrip \texttt{run\_all.py} selesai dengan kode keluar 0 dalam 12,60 detik, \texttt{audit\_kode.py} selesai dengan kode keluar 0 dalam 0,79 detik, enam grafik terbentuk, dan tabel ringkasan sama dengan arsip paket. Keberhasilan instalasi dependensi merupakan keterangan penguji. Perlu ditegaskan bahwa \texttt{run\_all.py} merekonstruksi keluaran dari arsip NPZ, sehingga uji ini tidak membuktikan penghitungan ulang penuh skema FTCS dari kondisi awal; penghitungan ulang tersebut dilakukan melalui eksekusi notebook. Bukti berupa screenshot terminal dan formulir uji disimpan pada folder \texttt{bukti\_eksekusi\_B3}.
+AI digunakan sebagai alat bantu untuk merapikan struktur kode, memeriksa konsistensi persamaan, membantu interpretasi hasil, dan menyusun draf penjelasan. Angka yang dilaporkan berasal dari keluaran eksekusi notebook Python, bukan dari perkiraan AI. Pemeriksaan dilakukan dengan menjalankan kode, membandingkan hasil numerik, memeriksa neraca massa, menguji kestabilan, dan mengulang pencarian ambang pada grid yang lebih halus. Pengguna tetap bertanggung jawab memahami setiap persamaan, fungsi, parameter, dan hasil yang disajikan.
+
+\newpage
+\renewcommand{\refname}{Daftar Pustaka}
+\begin{thebibliography}{9}
+\bibitem{soelistiono2026} Soelistiono, Soegianto. (2026a). \textit{Buku Ajar Fisika Komputasi 2}. Bab 8, 12, dan 13.
+\bibitem{tugas2026} Soelistiono, Soegianto. (2026b). \textit{Tugas Ujian Akhir Semester: Proyek Simulasi Individu Tiga Tema, Fisika Komputasi 2}. Dokumen perkuliahan.
+\end{thebibliography}
+\end{document}

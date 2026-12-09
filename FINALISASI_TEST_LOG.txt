@@ -1,0 +1,50 @@
+=== audit_kode.py ===
+[LULUS] Konsistensi parameter NPZ dan params.py: D=1.51e-06; C0=101; T_obs=3600; target=0.6; L_awal=0.28; alpha_target=0.45
+[LULUS] Reproduksibilitas deterministik: selisih maksimum=0.000e+00
+[LULUS] Neraca massa relatif: 1.395848530096e-15
+[LULUS] Tren pelepasan terhadap ketebalan: L=0.24: 0.677496971; L=0.28: 0.586911214; L=0.32: 0.514451322
+[LULUS] Penolakan alpha di atas batas FTCS: alpha_goal=0.60 ditolak
+[LULUS] Kelengkapan kunci arsip NPZ: 12/12 kunci tersedia
+[LULUS] Nilai finite pada array utama: semua finite
+
+Audit selesai: 7/7 pengujian lulus.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+=== run_all.py ===
+[1/3] Memuat arsip numerik hasil simulasi...
+[2/3] Merekonstruksi grafik dan tabel ringkasan...
+[3/3] Memeriksa seluruh keluaran utama...
+                                        Indikator        Nilai Satuan
+    Fraksi pelepasan pada L awal 0,28 cm (Nx=101) 5.869112e-01 fraksi
+       Ketebalan ambang lama (Nx=101, 12 iterasi) 2.736523e-01     cm
+     Pelepasan ambang lama saat diuji pada Nx=801 6.034103e-01 fraksi
+        Ketebalan ambang grid Nx=401 (16 iterasi) 2.750574e-01     cm
+ Ketebalan ambang diperhalus (Nx=801, 16 iterasi) 2.752972e-01     cm
+        Perubahan ambang antara Nx=401 dan Nx=801 2.398682e-04     cm
+Fraksi pelepasan pada ketebalan ambang diperhalus 6.000004e-01 fraksi
+                  Lebar interval bisection Nx=801 6.103516e-07     cm
+                   Kemiringan konvergensi log-log 1.280098e+00      -
+                    Residu massa relatif maksimum 1.395849e-15      -
+Pemeriksaan otomatis: {'csv': 6, 'figures': 6, 'missing': 0}
+Selesai. Grafik berada di figures/ dan tabel di data/.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+EXIT audit=0, run_all=0
